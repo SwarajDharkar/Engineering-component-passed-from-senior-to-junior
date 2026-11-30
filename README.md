@@ -1,20 +1,13 @@
 # RELAY — Engineering, Passed Forward
 
-A student-to-student marketplace for engineering books, notes, devices, electronics, components and tools.
+This version embeds the three supplied product photos directly inside `index.html`, so the photos do not depend on a separate images folder or image URL.
 
-## Included
-- `index.html` — responsive marketplace website
-- `product-images/arduino-uno.jpg` — photo supplied for Swaraj Dharkar's Arduino Uno listing
-- `product-images/breadboard.jpg` — photo supplied for Atharva Shelke's breadboard listing
-- `product-images/jumper-wires.jpg` — photo supplied for Alex AnderSON's male-to-male jumper wire listing
+## Update your existing GitHub repository
+1. Open the repository connected to Vercel.
+2. Replace the existing root-level `index.html` with this `index.html`.
+3. Commit the change.
+4. Vercel will automatically redeploy.
 
-## Deploy with GitHub + Vercel
-1. Extract this ZIP.
-2. Upload **all contents** to the root of your existing GitHub repository. Keep the `product-images` folder and its three image files.
-3. Commit the changes.
-4. Vercel should automatically redeploy from the connected GitHub repository.
+You only need to upload `index.html` for the three supplied sample product photos to display.
 
-No build command is needed; use Framework Preset `Other`.
-
-## Demo limitation
-Sample products are demonstration listings. User-added listings and uploaded photos are saved in that visitor's browser only (`localStorage`) and are not shared across devices. For a real multi-user marketplace, connect a backend/database and authentication.
+Note: New photos uploaded through the website's listing form are stored in that visitor's browser only. To share new listings and images between users/devices, add a backend/database.
