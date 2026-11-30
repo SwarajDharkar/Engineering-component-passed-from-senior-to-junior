@@ -1,180 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090b18" />
-  <meta name="description" content="A campus marketplace where seniors pass engineering components, tools and project essentials to juniors." />
-  <title>Relay — Engineering, Passed Forward</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-    :root{--bg:#090b18;--panel:rgba(19,23,43,.78);--line:rgba(255,255,255,.11);--muted:#9da6c4;--text:#f5f6ff;--lime:#c9ff70;--cyan:#6cecff;--violet:#9c83ff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(ellipse at 12% 18%,rgba(75,91,255,.25),transparent 34%),radial-gradient(ellipse at 85% 12%,rgba(0,218,200,.16),transparent 31%),radial-gradient(ellipse at 58% 80%,rgba(149,78,255,.2),transparent 34%),linear-gradient(135deg,#080a16,#10132a 55%,#090b18);filter:saturate(125%)}
-    body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.12;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E")}
-    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
-    nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.8px;font-size:21px}.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--lime),#7be7db);display:grid;place-items:center;color:#101522;font-weight:900;box-shadow:0 0 28px #c9ff7040}
-    .brand small{display:block;color:var(--muted);font:10px 'DM Mono';letter-spacing:1.5px;margin-top:1px}
-    .navlinks{display:flex;align-items:center;gap:28px;color:#c0c6dc;font-size:13px}.navlinks a:hover{color:var(--lime)}
-    .btn{border:0;cursor:pointer;border-radius:12px;padding:12px 17px;font-weight:800;font-size:13px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:var(--lime);color:#111626;box-shadow:0 8px 30px #c9ff7020}.ghost{border:1px solid var(--line);background:#ffffff08;color:var(--text)}
-    .hero{padding:76px 0 45px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-    .eyebrow{font:11px 'DM Mono';letter-spacing:2px;color:var(--lime);text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:25px;height:1px;background:var(--lime)}
-    h1{font-size:clamp(42px,6vw,73px);line-height:1.02;letter-spacing:-4px;margin:19px 0 18px;max-width:700px}h1 span{background:linear-gradient(95deg,var(--lime),var(--cyan),#b9a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero p{max-width:530px;color:#aeb6d0;line-height:1.8;font-size:15px}.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-    .hero-note{display:flex;gap:18px;margin-top:34px;color:#aeb6d0;font-size:11px}.hero-note b{color:#fff;font-size:16px;display:block;margin-bottom:3px}
-    .orbit-card{min-height:340px;position:relative;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff03);backdrop-filter:blur(16px);overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 90px #0005}
-    .orbit-card:before,.orbit-card:after{content:"";position:absolute;border:1px solid #ffffff1b;border-radius:50%;width:270px;height:270px}.orbit-card:after{width:360px;height:360px}
-    .chip-graphic{position:relative;width:180px;height:180px;border-radius:34px;transform:rotate(-9deg);background:linear-gradient(145deg,#d4ff83,#67d9d4 55%,#8d7bff);box-shadow:0 25px 80px #8cebbd55;display:grid;place-items:center;color:#101626;font-size:62px;font-weight:900}
-    .chip-graphic:before{content:"";position:absolute;inset:17px;border:1px solid #14202b66;border-radius:24px}.chip-graphic:after{content:"";position:absolute;width:230px;height:230px;border:1px dashed #c9ff7070;border-radius:50%}
-    .float-tag{position:absolute;padding:10px 13px;border:1px solid #ffffff24;background:#10152bdb;backdrop-filter:blur(12px);border-radius:12px;font-size:11px;color:#eaf0ff;box-shadow:0 12px 35px #0004}.tag-one{top:45px;left:25px}.tag-two{bottom:45px;right:20px}.tag-three{top:50px;right:22px;color:var(--lime)}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 66px}.stat{padding:18px 20px;border:1px solid var(--line);background:#ffffff06;border-radius:16px}.stat b{font-size:24px;letter-spacing:-1px}.stat span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section-head h2{font-size:30px;letter-spacing:-1.5px;margin:8px 0 0}.section-head p{color:var(--muted);font-size:12px;margin:0}
-    .market{padding:12px 0 85px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}.searchbox{flex:1;min-width:210px;position:relative}.searchbox input{width:100%;padding:14px 16px 14px 43px}.searchbox:before{content:"⌕";position:absolute;left:16px;top:7px;font-size:25px;color:#8e98b8}
-    input,select,textarea{border:1px solid var(--line);background:#10152a;color:#f4f5ff;border-radius:12px;padding:13px 14px;outline:none}input:focus,select:focus,textarea:focus{border-color:#c9ff7080;box-shadow:0 0 0 3px #c9ff7010}select{min-width:150px}
-    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 23px}.filter{border:1px solid var(--line);background:#ffffff06;color:#aeb6d0;padding:9px 13px;border-radius:999px;font-size:11px;cursor:pointer}.filter.active,.filter:hover{background:#c9ff7017;border-color:#c9ff7070;color:var(--lime)}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.item{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);overflow:hidden;transition:.22s;position:relative}.item:hover{transform:translateY(-5px);border-color:#c9ff7060;box-shadow:0 18px 45px #0004}
-    .item-art{height:150px;display:grid;place-items:center;font-size:55px;position:relative;background:radial-gradient(circle at 50% 70%,#7e8cff30,transparent 55%),linear-gradient(135deg,#1c2443,#11162c)}.item-art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent,#ffffff08)}
-    .condition{position:absolute;top:12px;left:12px;background:#0a1022d9;border:1px solid #ffffff20;border-radius:7px;padding:6px 8px;font:9px 'DM Mono';color:var(--lime);text-transform:uppercase;letter-spacing:.6px}
-    .item-body{padding:16px}.category{font:9px 'DM Mono';color:#91a0c7;text-transform:uppercase;letter-spacing:1.2px}.item h3{font-size:16px;margin:8px 0 6px;letter-spacing:-.4px}.desc{color:#9da6c4;font-size:11px;line-height:1.6;min-height:36px}.item-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding-top:13px;border-top:1px solid #ffffff12}.price{font-size:20px;font-weight:800}.price small{font-size:10px;color:#98a1bc;font-weight:500}.seller{font-size:10px;color:#aeb6d0;text-align:right}.seller b{display:block;color:#edf0ff;font-size:10px;margin-bottom:3px}.item-actions{display:flex;gap:7px;margin-top:13px}.item-actions .btn{flex:1;padding:10px;font-size:11px}
-    .empty{grid-column:1/-1;text-align:center;padding:55px 20px;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
-    .how{padding:65px 0;border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10;background:#ffffff03}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.step{padding:23px;border:1px solid var(--line);border-radius:17px;background:#ffffff05}.step-no{font:11px 'DM Mono';color:var(--lime)}.step h3{font-size:16px;margin:15px 0 8px}.step p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
-    footer{padding:30px 0;color:#7f89a8;font-size:11px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{color:#e8ebfa;font-weight:800}
-    .modal-backdrop{position:fixed;inset:0;background:#050713c9;backdrop-filter:blur(8px);display:none;place-items:center;padding:18px;z-index:20}.modal-backdrop.show{display:grid}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;border:1px solid #ffffff24;border-radius:22px;background:#11162b;padding:25px;box-shadow:0 30px 100px #0009}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{font-size:24px;letter-spacing:-1px;margin:0}.close{border:1px solid var(--line);background:#ffffff08;color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.field.full{grid-column:1/-1}.field label{font:10px 'DM Mono';color:#aeb6d0;text-transform:uppercase;letter-spacing:1px}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:80px;resize:vertical}.modal-note{font-size:10px;line-height:1.6;color:#8f99b7;margin:10px 0 17px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--lime);color:#101626;padding:12px 18px;border-radius:12px;font-size:12px;font-weight:800;z-index:30;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.orbit-card{min-height:290px}.grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:580px){.wrap{width:min(100% - 28px,1160px)}nav{height:68px}.navlinks a:not(.btn){display:none}h1{letter-spacing:-2.5px}.hero{padding:45px 0 30px}.stats{margin-bottom:45px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero-note{gap:12px}.hero-note b{font-size:14px}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18">
+<meta name="description" content="RELAY — a student marketplace for engineering books, devices, components and tools.">
+<title>RELAY — Engineering, Passed Forward</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090b18;--line:#ffffff1c;--muted:#9da6c4;--text:#f5f6ff;--lime:#c9ff70;--cyan:#6cecff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(ellipse at 12% 18%,#4b5bff40,transparent 34%),radial-gradient(ellipse at 85% 12%,#00dac033,transparent 31%),radial-gradient(ellipse at 58% 80%,#954eff30,transparent 34%),linear-gradient(135deg,#080a16,#10132a 55%,#090b18)}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px}.brand-mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(135deg,var(--lime),#7be7db);display:grid;place-items:center;color:#101522}.brand small{display:block;color:var(--muted);font:10px 'DM Mono';letter-spacing:1.5px}
+.navlinks{display:flex;align-items:center;gap:25px;color:#c0c6dc;font-size:13px}.btn{border:0;cursor:pointer;border-radius:12px;padding:12px 17px;font-weight:800;font-size:13px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-2px)}.primary{background:var(--lime);color:#111626}.ghost{border:1px solid var(--line);background:#ffffff08;color:var(--text)}
+.hero{padding:75px 0 42px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}.eyebrow{font:11px 'DM Mono';letter-spacing:2px;color:var(--lime);text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:25px;height:1px;background:var(--lime);vertical-align:middle;margin-right:10px}
+h1{font-size:clamp(42px,6vw,73px);line-height:1.02;letter-spacing:-4px;margin:19px 0}.gradient{background:linear-gradient(95deg,var(--lime),var(--cyan),#b9a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:540px;color:#aeb6d0;line-height:1.8;font-size:15px}.hero-actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}
+.orbit{min-height:330px;position:relative;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff03);display:grid;place-items:center;overflow:hidden}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffffff1b;border-radius:50%;width:270px;height:270px}.orbit:after{width:360px;height:360px}.chip{width:170px;height:170px;border-radius:32px;transform:rotate(-9deg);background:linear-gradient(145deg,#d4ff83,#67d9d4 55%,#8d7bff);box-shadow:0 25px 80px #8cebbd55;display:grid;place-items:center;color:#101626;font-size:70px;font-weight:900;z-index:1}.float{position:absolute;padding:10px 13px;border:1px solid #ffffff24;background:#10152bdf;border-radius:12px;font-size:11px;z-index:2}.f1{top:40px;left:22px}.f2{bottom:42px;right:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 65px}.stat{padding:18px 20px;border:1px solid var(--line);background:#ffffff08;border-radius:16px}.stat b{font-size:24px}.stat span{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.market{padding:10px 0 80px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section-head h2{font-size:30px;letter-spacing:-1.5px;margin:8px 0 0}.section-head p{color:var(--muted);font-size:12px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.search{flex:1;min-width:210px}input,select,textarea{border:1px solid var(--line);background:#10152a;color:#f4f5ff;border-radius:12px;padding:13px 14px;outline:none}input:focus,select:focus,textarea:focus{border-color:#c9ff7080}.search input{width:100%}select{min-width:155px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px}.filter{border:1px solid var(--line);background:#ffffff08;color:#aeb6d0;padding:9px 13px;border-radius:999px;font-size:11px;cursor:pointer}.filter.active,.filter:hover{background:#c9ff7017;border-color:#c9ff7070;color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.item{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#ffffff0e,#ffffff04);overflow:hidden;transition:.2s}.item:hover{transform:translateY(-4px);border-color:#c9ff7060}.art{height:185px;background:radial-gradient(circle at 50% 65%,#7e8cff30,transparent 58%),#151b34;display:grid;place-items:center;position:relative;overflow:hidden}.art img{width:100%;height:100%;object-fit:contain;background:#e9e9e9}.art .emoji{font-size:55px}.condition{position:absolute;top:11px;left:11px;background:#0a1022e8;border:1px solid #ffffff25;border-radius:7px;padding:6px 8px;font:9px 'DM Mono';color:var(--lime);text-transform:uppercase;z-index:1}
+.item-body{padding:16px}.category{font:9px 'DM Mono';color:#91a0c7;text-transform:uppercase;letter-spacing:1.2px}.item h3{font-size:16px;margin:8px 0 5px}.desc{color:#9da6c4;font-size:11px;line-height:1.6;min-height:34px}.meta{display:flex;justify-content:space-between;gap:10px;align-items:end;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff12}.price{font-size:20px;font-weight:800}.price small{font-size:10px;color:#98a1bc;font-weight:500}.seller{text-align:right;font-size:10px;color:#aeb6d0}.seller b{display:block;color:#edf0ff;margin-bottom:3px}.item-actions{margin-top:12px}.item-actions button{width:100%;padding:10px;font-size:11px}.empty{grid-column:1/-1;text-align:center;padding:50px;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+.how{padding:62px 0;border-top:1px solid #ffffff12;background:#ffffff04}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.step{padding:22px;border:1px solid var(--line);border-radius:17px;background:#ffffff06}.step small{font:11px 'DM Mono';color:var(--lime)}.step h3{font-size:16px}.step p{font-size:12px;line-height:1.7;color:var(--muted)}
+footer{padding:28px 0;color:#8791ad;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.backdrop{position:fixed;inset:0;background:#050713d9;backdrop-filter:blur(8px);display:none;place-items:center;padding:16px;z-index:10}.backdrop.show{display:grid}.modal{width:min(560px,100%);max-height:92vh;overflow:auto;border:1px solid #ffffff25;border-radius:22px;background:#11162b;padding:24px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{font-size:24px;margin:0}.close{border:1px solid var(--line);background:#ffffff08;color:white;width:35px;height:35px;border-radius:10px;cursor:pointer}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.field.full{grid-column:1/-1}.field label{font:10px 'DM Mono';color:#aeb6d0;text-transform:uppercase;letter-spacing:1px}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:75px;resize:vertical}.uploadbox{border:1px dashed #c9ff7080;border-radius:13px;padding:17px;text-align:center;background:#c9ff7009}.uploadbox input{border:0;background:transparent;padding:8px;max-width:100%}.uploadbox p{color:var(--muted);font-size:10px;margin:4px}.preview{display:none;max-width:100%;max-height:145px;object-fit:contain;border-radius:10px;margin:10px auto 0}.note{font-size:10px;line-height:1.6;color:#8f99b7;margin:12px 0 17px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--lime);color:#101626;padding:12px 18px;border-radius:12px;font-size:12px;font-weight:800;z-index:20;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:580px){.wrap{width:calc(100% - 28px)}.navlinks a{display:none}.hero{padding:45px 0 30px}h1{letter-spacing:-2.5px}.stats{margin-bottom:45px}.grid,.steps{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
 </head>
 <body>
-  <header class="wrap">
-    <nav>
-      <a class="brand" href="#"><span class="brand-mark">R</span><span>relay<small>ENGINEERING EXCHANGE</small></span></a>
-      <div class="navlinks"><a href="#marketplace">Marketplace</a><a href="#how">How it works</a><button class="btn primary" onclick="openModal()">＋ List a component</button></div>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero wrap">
-      <div>
-        <div class="eyebrow">The campus component exchange</div>
-        <h1>Good components<br>deserve a <span>second circuit.</span></h1>
-        <p>A marketplace where engineering seniors pass on components, tools and project essentials to juniors. Save money, reduce e-waste, and keep good hardware in circulation.</p>
-        <div class="hero-actions"><a class="btn primary" href="#marketplace">Explore components <span>↗</span></a><button class="btn ghost" onclick="openModal()">＋ Pass something on</button></div>
-        <div class="hero-note"><div><b>01 / Find</b>Discover useful gear</div><div><b>02 / Connect</b>Talk to the senior</div><div><b>03 / Reuse</b>Build something great</div></div>
-      </div>
-      <div class="orbit-card" aria-label="Illustration of an electronic microchip">
-        <div class="float-tag tag-one">↗ Less e-waste</div><div class="float-tag tag-three">CAMPUS • COMMUNITY</div>
-        <div class="chip-graphic">R<span style="font-size:15px;position:absolute;bottom:37px;letter-spacing:3px">RELAY</span></div>
-        <div class="float-tag tag-two">⚡ Pass knowledge. Pass hardware.</div>
-      </div>
-    </section>
-
-    <section class="wrap stats">
-      <div class="stat"><b id="stat-listings">06</b><span>COMPONENTS ON THE BOARD</span></div>
-      <div class="stat"><b>₹0</b><span>PLATFORM LISTING FEE</span></div>
-      <div class="stat"><b>∞</b><span>NEW PROJECT POSSIBILITIES</span></div>
-    </section>
-
-    <section class="market wrap" id="marketplace">
-      <div class="section-head"><div><div class="eyebrow">Browse the board</div><h2>Find your next build.</h2></div><p>Pre-loved parts. Fresh possibilities.</p></div>
-      <div class="toolbar">
-        <div class="searchbox"><input id="search" type="search" placeholder="Search Arduino, sensors, wires..." oninput="renderItems()" /></div>
-        <select id="sort" onchange="renderItems()"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select>
-      </div>
-      <div class="filters" id="filters">
-        <button class="filter active" data-category="All">All components</button>
-        <button class="filter" data-category="Microcontrollers">Microcontrollers</button>
-        <button class="filter" data-category="Sensors">Sensors</button>
-        <button class="filter" data-category="Electronics">Electronics</button>
-        <button class="filter" data-category="Tools">Tools & kits</button>
-        <button class="filter" data-category="Books">Books & notes</button>
-        <button class="filter" data-category="Devices">Devices</button>
-        <button class="filter" data-category="Other">Other</button>
-      </div>
-      <div class="grid" id="listing-grid"></div>
-    </section>
-
-    <section class="how" id="how"><div class="wrap">
-      <div class="eyebrow">Simple by design</div><div class="section-head"><h2>From senior's shelf<br>to junior's workbench.</h2><p>No complicated process. Just useful connections.</p></div>
-      <div class="steps">
-        <article class="step"><div class="step-no">STEP 01 / LIST</div><h3>Have spare components?</h3><p>Add what you no longer need. Mention its condition, price and how juniors can reach you.</p></article>
-        <article class="step"><div class="step-no">STEP 02 / DISCOVER</div><h3>Find the right part.</h3><p>Browse by category or search for the exact component needed for your lab or project.</p></article>
-        <article class="step"><div class="step-no">STEP 03 / CONNECT</div><h3>Make the handover.</h3><p>Contact the seller, verify the item, and agree on a safe campus handover directly.</p></article>
-      </div>
-    </div></section>
-  </main>
-
-  <footer class="wrap"><div><span class="footer-brand">RELAY</span> — Engineering, passed forward.</div><div>Built for campus communities · Reuse more. Build more.</div></footer>
-
-  <div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()">
-    <div class="modal">
-      <div class="modal-head"><h2>Pass it forward.</h2><button class="close" onclick="closeModal()">✕</button></div>
-      <form id="listing-form" onsubmit="addListing(event)">
-        <div class="form-grid">
-          <div class="field full"><label>Component name *</label><input name="name" placeholder="e.g. Arduino Uno R3" required maxlength="55"></div>
-          <div class="field"><label>Category *</label><select name="category" required><option value="Microcontrollers">Microcontrollers</option><option value="Sensors">Sensors</option><option value="Electronics">Electronics</option><option value="Tools">Tools & kits</option><option value="Books">Books & notes</option><option value="Devices">Devices</option><option value="Other">Other</option></select></div>
-          <div class="field"><label>Price (₹) *</label><input name="price" type="number" min="0" placeholder="250" required></div>
-          <div class="field"><label>Condition</label><select name="condition"><option>Good condition</option><option>Like new</option><option>Used</option><option>For parts / repair</option></select></div>
-          <div class="field"><label>Your name *</label><input name="seller" placeholder="Your name" required maxlength="35"></div>
-          <div class="field full"><label>Contact (email or phone) *</label><input name="contact" placeholder="How should a junior contact you?" required maxlength="80"></div>
-          <div class="field full"><label>Short description</label><textarea name="desc" placeholder="Mention quantity, working status, included accessories..."></textarea></div>
-        </div>
-        <p class="modal-note">Demo note: listings are saved in this browser only. For a real campus-wide marketplace, connect a database and user authentication before launch. Meet on campus and verify items before paying.</p>
-        <button class="btn primary" style="width:100%" type="submit">Publish listing ↗</button>
-      </form>
-    </div>
-  </div>
-  <div class="toast" id="toast">Listing added!</div>
-
-  <script>
-    const starterItems = [
-      {id:1,name:"Arduino Uno R3",category:"Microcontrollers",price:350,condition:"Good condition",seller:"Aarav • Third year",contact:"",desc:"Tested and working. Includes USB cable.",emoji:"▦"},
-      {id:2,name:"ESP32 Development Board",category:"Microcontrollers",price:280,condition:"Like new",seller:"Meera • Second year",contact:"",desc:"Wi-Fi + Bluetooth board, ideal for IoT projects.",emoji:"◈"},
-      {id:3,name:"Ultrasonic Sensor HC-SR04",category:"Sensors",price:55,condition:"Good condition",seller:"Rohan • Third year",contact:"",desc:"Distance measurement sensor. Two pieces available.",emoji:"◎"},
-      {id:4,name:"DHT11 Temperature Sensor",category:"Sensors",price:45,condition:"Used",seller:"Isha • Final year",contact:"",desc:"Basic temperature and humidity sensor.",emoji:"♨"},
-      {id:5,name:"Jumper Wire Kit",category:"Electronics",price:60,condition:"Good condition",seller:"Kabir • Second year",contact:"",desc:"Male-to-male and male-to-female wires.",emoji:"⌁"},
-      {id:6,name:"Soldering Iron Kit",category:"Tools",price:220,condition:"Used",seller:"Dev • Final year",contact:"",desc:"Working iron with stand. Great for basic prototyping.",emoji:"⌁"},
-      {id:7,name:"Engineering Mathematics Textbook",category:"Books",price:180,condition:"Good condition",seller:"Nisha • Third year",contact:"",desc:"Useful reference for first-year engineering mathematics.",emoji:"▤"},
-      {id:8,name:"Basic Electrical Engineering Notes",category:"Books",price:70,condition:"Good condition",seller:"Aditya • Second year",contact:"",desc:" neatly organised notes with solved examples.",emoji:"▤"},
-      {id:9,name:"Scientific Calculator FX-991",category:"Devices",price:650,condition:"Used",seller:"Sana • Final year",contact:"",desc:"Fully working scientific calculator. Buttons and display tested.",emoji:"▣"},
-      {id:10,name:"Digital Multimeter",category:"Devices",price:300,condition:"Good condition",seller:"Neil • Third year",contact:"",desc:"Handheld multimeter for basic electrical measurements.",emoji:"▧"}
-    ];
-    let activeCategory = "All";
-    let items = [...starterItems];
-    try { const saved = JSON.parse(localStorage.getItem("relay-listings") || "[]"); items = [...saved, ...starterItems]; } catch(e) {}
-    const symbols = {"Microcontrollers":"▦","Sensors":"◎","Electronics":"⌁","Tools":"⌘","Books":"▤","Devices":"▣","Other":"✳"};
-    function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-    function renderItems(){
-      const q=document.getElementById("search").value.toLowerCase().trim();
-      let shown=items.filter(x=>(activeCategory==="All"||x.category===activeCategory)&&[x.name,x.category,x.desc,x.seller].join(" ").toLowerCase().includes(q));
-      const sort=document.getElementById("sort").value;
-      if(sort==="low")shown.sort((a,b)=>a.price-b.price); if(sort==="high")shown.sort((a,b)=>b.price-a.price);
-      document.getElementById("stat-listings").textContent=String(items.length).padStart(2,"0");
-      const grid=document.getElementById("listing-grid");
-      if(!shown.length){grid.innerHTML='<div class="empty">No components found. Try another search or category.</div>';return;}
-      grid.innerHTML=shown.map(x=>`<article class="item"><div class="item-art"><span class="condition">${esc(x.condition)}</span><span>${esc(x.emoji||symbols[x.category]||"✳")}</span></div><div class="item-body"><div class="category">${esc(x.category)}</div><h3>${esc(x.name)}</h3><div class="desc">${esc(x.desc||"Ask the seller for more details.")}</div><div class="item-bottom"><div class="price">₹${Number(x.price).toLocaleString("en-IN")} <small>/ asking</small></div><div class="seller"><b>${esc(x.seller)}</b>Campus seller</div></div><div class="item-actions"><button class="btn ghost" onclick="contactSeller(${x.id})">Contact senior ↗</button></div></div></article>`).join("");
-    }
-    document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderItems();});
-    function openModal(){document.getElementById("modal").classList.add("show");document.body.style.overflow="hidden";}
-    function closeModal(){document.getElementById("modal").classList.remove("show");document.body.style.overflow="";}
-    function notify(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400);}
-    function addListing(e){
-      e.preventDefault();const f=new FormData(e.target);
-      const item={id:Date.now(),name:f.get("name"),category:f.get("category"),price:Number(f.get("price")),condition:f.get("condition"),seller:f.get("seller"),contact:f.get("contact"),desc:f.get("desc"),emoji:symbols[f.get("category")]||"✳"};
-      items.unshift(item);
-      try{const saved=JSON.parse(localStorage.getItem("relay-listings")||"[]");saved.unshift(item);localStorage.setItem("relay-listings",JSON.stringify(saved));}catch(err){}
-      e.target.reset();closeModal();activeCategory="All";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.category==="All"));renderItems();notify("Your listing is live in this browser!");
-    }
-    function contactSeller(id){
-      const x=items.find(i=>i.id===id);if(!x)return;
-      if(!x.contact){notify("Sample listing — add your real contact when publishing.");return;}
-      const value=x.contact.trim();
-      if(value.includes("@")){window.location.href=`mailto:${encodeURIComponent(value)}?subject=${encodeURIComponent("Interested in "+x.name)}`;}
-      else if(/^[+0-9() -]{7,}$/.test(value)){window.location.href=`https://wa.me/${value.replace(/\D/g,"")}?text=${encodeURIComponent("Hi! I saw your "+x.name+" listing on Relay. Is it available?")}`;}
-      else{navigator.clipboard?.writeText(value);notify("Contact copied — reach out to the seller.");}
-    }
-    renderItems();
-  </script>
-</body>
-</html>
+<header class="wrap"><nav>
+<a class="brand" href="#"><span class="brand-mark">R</span><span>relay<small>ENGINEERING EXCHANGE</small></span></a>
+<div class="navlinks"><a href="#marketplace">Marketplace</a><a href="#how">How it works</a><button class="btn primary" onclick="openModal()">＋ List a component</button></div>
+</nav></header>
+<main>
+<section class="hero wrap">
+<div><div class="eyebrow">The campus marketplace</div><h1>Good stuff deserves<br>a <span class="gradient">second life.</span></h1>
+<p>A marketplace where engineering seniors pass on components, books, devices, tools and project essentials to juniors. Save money, reduce waste, and keep good stuff in circulation.</p>
+<div class="hero-actions"><a class="btn primary" href="#marketplace">Explore marketplace ↗</a><button class="btn ghost" onclick="openModal()">＋ List an item</button></div></div>
+<div class="orbit"><span class="float f1">↗ Reuse. Rebuild. Repeat.</span><div class="chip">R</div><span class="float f2">CAMPUS • COMMUNITY</span></div>
+</section>
+<section class="wrap stats"><div class="stat"><b id="count">10</b><span>ITEMS ON THE BOARD</span></div><div class="stat"><b>₹0</b><span>LISTING FEE</span></div><div class="stat"><b>∞</b><span>PROJECT POSSIBILITIES</span></div></section>
+<section class="market wrap" id="marketplace">
+<div class="section-head"><div><div class="eyebrow">Browse the board</div><h2>Find your next essential.</h2></div><p>Pre-loved finds. Fresh possibilities.</p></div>
+<div class="toolbar"><div class="search"><input id="search" type="search" placeholder="Search books, Arduino, devices..." oninput="render()"></div><select id="sort" onchange="render()"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div>
+<div class="filters" id="filters">
+<button class="filter active" data-cat="All">All items</button><button class="filter" data-cat="Microcontrollers">Microcontrollers</button><button class="filter" data-cat="Sensors">Sensors</button><button class="filter" data-cat="Electronics">Electronics</button><button class="filter" data-cat="Tools">Tools & kits</button><button class="filter" data-cat="Books">Books & notes</button><button class="filter" data-cat="Devices">Devices</button><button class="filter" data-cat="Other">Other</button>
+</div><div class="grid" id="grid"></div>
+</section>
+<section class="how" id="how"><div class="wrap"><div class="eyebrow">Simple by design</div><div class="section-head"><h2>From senior's shelf<br>to junior's workbench.</h2><p>Useful things deserve another owner.</p></div><div class="steps">
+<article class="step"><small>STEP 01 / LIST</small><h3>Have something spare?</h3><p>Upload a photo, add the details and let juniors know what you're passing on.</p></article>
+<article class="step"><small>STEP 02 / DISCOVER</small><h3>Find what you need.</h3><p>Search books, notes, devices, components and tools for your next class or project.</p></article>
+<article class="step"><small>STEP 03 / CONNECT</small><h3>Make the handover.</h3><p>Contact the seller, check the item and arrange a safe campus handover.</p></article>
+</div></div></section>
+</main>
+<footer class="wrap"><b>RELAY — Engineering, Passed Forward.</b><span>Built for campus communities · Reuse more. Build more.</span></footer>
+<div class="backdrop" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal">
+<div class="modal-head"><h2>List an item.</h2><button class="close" onclick="closeModal()">✕</button></div>
+<form id="form" onsubmit="addItem(event)">
+<div class="formgrid">
+<div class="field full"><label>Item name *</label><input name="name" required maxlength="60" placeholder="e.g. Engineering Mathematics textbook"></div>
+<div class="field"><label>Category *</label><select name="category"><option>Microcontrollers</option><option>Sensors</option><option>Electronics</option><option>Tools</option><option>Books</option><option>Devices</option><option>Other</option></select></div>
+<div class="field"><label>Price (₹) *</label><input name="price" type="number" min="0" required placeholder="250"></div>
+<div class="field"><label>Condition</label><select name="condition"><option>Good condition</option><option>Like new</option><option>Used</option><option>For parts / repair</option></select></div>
+<div class="field"><label>Your name *</label><input name="seller" required placeholder="Your name"></div>
+<div class="field"><label>Year / branch</label><input name="year" placeholder="e.g. First Year Mechanical"></div>
+<div class="field"><label>Contact *</label><input name="contact" required placeholder="Email or phone number"></div>
+<div class="field full"><label>Description</label><textarea name="desc" placeholder="Mention working status, quantity, included accessories..."></textarea></div>
+<div class="field full"><label>Upload item photo</label><div class="uploadbox"><div>＋ Add an image of your item</div><p>JPG, PNG or WEBP · Max 5 MB</p><input id="photo" name="photo" type="file" accept="image/*"><img id="preview" class="preview" alt="Image preview"></div></div>
+</div>
+<p class="note">Demo version: new listings are saved in this browser only, not shared across users. For a public multi-user marketplace, connect a database and authentication. Meet on campus and verify items before paying.</p>
+<button class="btn primary" style="width:100%" type="submit">Publish listing ↗</button>
+</form></div></div><div class="toast" id="toast"></div>
+<script>
+const samples=[
+{id:1,name:"Arduino Uno R3",category:"Microcontrollers",price:350,condition:"Good condition",seller:"Aarav • Third year",year:"",contact:"",desc:"Tested and working. Includes USB cable.",emoji:"▦"},
+{id:2,name:"ESP32 Development Board",category:"Microcontrollers",price:280,condition:"Like new",seller:"Meera • Second year",contact:"",desc:"Wi-Fi + Bluetooth board, ideal for IoT projects.",emoji:"◈"},
+{id:3,name:"Ultrasonic Sensor HC-SR04",category:"Sensors",price:55,condition:"Good condition",seller:"Rohan • Third year",contact:"",desc:"Distance measurement sensor. Two pieces available.",emoji:"◎"},
+{id:4,name:"DHT11 Temperature Sensor",category:"Sensors",price:45,condition:"Used",seller:"Isha • Final year",contact:"",desc:"Basic temperature and humidity sensor.",emoji:"♨"},
+{id:5,name:"Jumper Wire Kit",category:"Electronics",price:60,condition:"Good condition",seller:"Kabir • Second year",contact:"",desc:"Male-to-male and male-to-female wires.",emoji:"⌁"},
+{id:6,name:"Soldering Iron Kit",category:"Tools",price:220,condition:"Used",seller:"Dev • Final year",contact:"",desc:"Working iron with stand. Great for prototyping.",emoji:"⌘"},
+{id:7,name:"Engineering Mathematics Textbook",category:"Books",price:180,condition:"Good condition",seller:"Nisha • Third year",contact:"",desc:"Useful reference for first-year engineering mathematics.",emoji:"▤"},
+{id:8,name:"Basic Electrical Engineering Notes",category:"Books",price:70,condition:"Good condition",seller:"Aditya • Second year",contact:"",desc:"Organised notes with solved examples.",emoji:"▤"},
+{id:9,name:"Scientific Calculator FX-991",category:"Devices",price:650,condition:"Used",seller:"Sana • Final year",contact:"",desc:"Fully working scientific calculator.",emoji:"▣"},
+{id:10,name:"Digital Multimeter",category:"Devices",price:300,condition:"Good condition",seller:"Neil • Third year",contact:"",desc:"Handheld multimeter for basic electrical measurements.",emoji:"▧"},
+{id:11,name:"Arduino Uno R3",category:"Microcontrollers",price:0,condition:"Good condition",seller:"Swaraj Dharkar",year:"First Year Mechanical",contact:"",desc:"Arduino Uno board with USB cable. Listed by Swaraj Dharkar, First Year Mechanical.",image:"product-images/arduino-uno.jpg"},
+{id:12,name:"Breadboard",category:"Electronics",price:0,condition:"Good condition",seller:"Atharva Shelke",year:"First Year Mechanical",contact:"",desc:"Solderless breadboard for prototyping. Listed by Atharva Shelke, First Year Mechanical.",image:"product-images/breadboard.jpg"},
+{id:13,name:"Jumper Wires (Male to Male)",category:"Electronics",price:0,condition:"Good condition",seller:"Alex AnderSON",year:"First Year Mechanical",contact:"",desc:"Male-to-male jumper wire set. Listed by Alex AnderSON, First Year Mechanical.",image:"product-images/jumper-wires.jpg"}
+];
+let items=[...samples],active="All";
+try{const saved=JSON.parse(localStorage.getItem("relay-user-items")||"[]");items=[...saved,...samples]}catch(e){}
+const icons={Microcontrollers:"▦",Sensors:"◎",Electronics:"⌁",Tools:"⌘",Books:"▤",Devices:"▣",Other:"✳"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+ let q=document.getElementById("search").value.toLowerCase().trim();
+ let list=items.filter(x=>(active==="All"||x.category===active)&&[x.name,x.category,x.desc,x.seller,x.year].join(" ").toLowerCase().includes(q));
+ const sort=document.getElementById("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("count").textContent=String(items.length).padStart(2,"0");
+ document.getElementById("grid").innerHTML=list.length?list.map(x=>`<article class="item"><div class="art"><span class="condition">${esc(x.condition)}</span>${x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}">`:`<span class="emoji">${esc(x.emoji||icons[x.category]||"✳")}</span>`}</div><div class="item-body"><div class="category">${esc(x.category)}</div><h3>${esc(x.name)}</h3><div class="desc">${esc(x.desc||"Ask the seller for more details.")}</div><div class="meta"><div class="price">${Number(x.price)===0?"Contact for price":"₹"+Number(x.price).toLocaleString("en-IN")} <small>${Number(x.price)===0?"":" / asking"}</small></div><div class="seller"><b>${esc(x.seller)}</b>${esc(x.year||"Campus seller")}</div></div><div class="item-actions"><button class="btn ghost" onclick="contact(${x.id})">Contact senior ↗</button></div></div></article>`).join(""):'<div class="empty">No items found. Try another search or category.</div>';
+}
+document.getElementById("filters").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(!b)return;active=b.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+function openModal(){document.getElementById("modal").classList.add("show");document.body.style.overflow="hidden"}
+function closeModal(){document.getElementById("modal").classList.remove("show");document.body.style.overflow=""}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)}
+document.getElementById("photo").addEventListener("change",e=>{let f=e.target.files[0],p=document.getElementById("preview");if(!f){p.style.display="none";return}if(f.size>5*1024*1024){e.target.value="";p.style.display="none";toast("Image must be smaller than 5 MB.");return}let r=new FileReader();r.onload=()=>{p.src=r.result;p.style.display="block"};r.readAsDataURL(f)});
+function addItem(e){
+ e.preventDefault();let f=new FormData(e.target),file=document.getElementById("photo").files[0];
+ const save=data=>{let item={id:Date.now(),name:f.get("name"),category:f.get("category"),price:Number(f.get("price")),condition:f.get("condition"),seller:f.get("seller"),year:f.get("year"),contact:f.get("contact"),desc:f.get("desc"),emoji:icons[f.get("category")],image:data||""};items.unshift(item);try{let old=JSON.parse(localStorage.getItem("relay-user-items")||"[]");old.unshift(item);localStorage.setItem("relay-user-items",JSON.stringify(old))}catch(err){toast("Could not save listing. Image may be too large.");return}e.target.reset();document.getElementById("preview").style.display="none";closeModal();active="All";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));render();toast("Your listing has been added in this browser!")};
+ if(file){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(file)}else save("");
+}
+function contact(id){let x=items.find(i=>i.id===id);if(!x.contact){toast("Seller contact details have not been added yet.");return}let v=x.contact.trim();if(v.includes("@"))location.href=`mailto:${encodeURIComponent(v)}?subject=${encodeURIComponent("Interested in "+x.name)}`;else if(/^[+0-9() -]{7,}$/.test(v))location.href=`https://wa.me/${v.replace(/\D/g,"")}?text=${encodeURIComponent("Hi! I saw your "+x.name+" listing on RELAY. Is it available?")}`;else{navigator.clipboard?.writeText(v);toast("Seller contact copied.")}}
+render();
+</script>
+</body></html>

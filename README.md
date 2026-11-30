@@ -1,22 +1,20 @@
-# Relay — Engineering Component Exchange
+# RELAY — Engineering, Passed Forward
 
-A responsive, single-page campus marketplace concept for seniors to pass engineering components, tools, books, devices and project parts to juniors.
+A student-to-student marketplace for engineering books, notes, devices, electronics, components and tools.
 
-## Files
-- `index.html` — complete website (HTML, CSS and JavaScript in one file).
+## Included
+- `index.html` — responsive marketplace website
+- `product-images/arduino-uno.jpg` — photo supplied for Swaraj Dharkar's Arduino Uno listing
+- `product-images/breadboard.jpg` — photo supplied for Atharva Shelke's breadboard listing
+- `product-images/jumper-wires.jpg` — photo supplied for Alex AnderSON's male-to-male jumper wire listing
 
-## Run locally
-Open `index.html` in a browser.
+## Deploy with GitHub + Vercel
+1. Extract this ZIP.
+2. Upload **all contents** to the root of your existing GitHub repository. Keep the `product-images` folder and its three image files.
+3. Commit the changes.
+4. Vercel should automatically redeploy from the connected GitHub repository.
 
-## Deploy permanently with GitHub + Vercel
-1. Extract the ZIP file on your computer.
-2. Create a new GitHub repository, for example `relay-engineering-marketplace`.
-3. Upload **index.html** to the repository root (not inside another nested folder). You can also upload this `README.md`.
-4. Open Vercel and sign in with GitHub.
-5. Choose **Add New → Project**, import the repository.
-6. Framework Preset: **Other**. Build Command: leave blank. Output Directory: leave blank (or `.` if Vercel asks).
-7. Click **Deploy**. Vercel will provide a public URL.
-8. Whenever you update `index.html` and push it to GitHub, Vercel automatically redeploys the site.
+No build command is needed; use Framework Preset `Other`.
 
-## Important demo limitation
-This version is a front-end prototype. New listings are stored in the visitor's own browser using `localStorage`; they are not shared between different users or devices. The sample listings are demonstration content. For a real campus-wide marketplace, add a backend/database (for example Supabase or Firebase), authentication, moderation, and a proper contact/transaction flow. Do not collect sensitive personal information in this demo.
+## Demo limitation
+Sample products are demonstration listings. User-added listings and uploaded photos are saved in that visitor's browser only (`localStorage`) and are not shared across devices. For a real multi-user marketplace, connect a backend/database and authentication.
