@@ -24,6 +24,9 @@ h1{font-size:clamp(42px,6vw,73px);line-height:1.02;letter-spacing:-4px;margin:19
 .how{padding:62px 0;border-top:1px solid #ffffff12;background:#ffffff04}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.step{padding:22px;border:1px solid var(--line);border-radius:17px;background:#ffffff06}.step small{font:11px 'DM Mono';color:var(--lime)}.step h3{font-size:16px}.step p{font-size:12px;line-height:1.7;color:var(--muted)}
 footer{padding:28px 0;color:#8791ad;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .backdrop{position:fixed;inset:0;background:#050713d9;backdrop-filter:blur(8px);display:none;place-items:center;padding:16px;z-index:10}.backdrop.show{display:grid}.modal{width:min(560px,100%);max-height:92vh;overflow:auto;border:1px solid #ffffff25;border-radius:22px;background:#11162b;padding:24px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{font-size:24px;margin:0}.close{border:1px solid var(--line);background:#ffffff08;color:white;width:35px;height:35px;border-radius:10px;cursor:pointer}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.field.full{grid-column:1/-1}.field label{font:10px 'DM Mono';color:#aeb6d0;text-transform:uppercase;letter-spacing:1px}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:75px;resize:vertical}.uploadbox{border:1px dashed #c9ff7080;border-radius:13px;padding:17px;text-align:center;background:#c9ff7009}.uploadbox input{border:0;background:transparent;padding:8px;max-width:100%}.uploadbox p{color:var(--muted);font-size:10px;margin:4px}.preview{display:none;max-width:100%;max-height:145px;object-fit:contain;border-radius:10px;margin:10px auto 0}.note{font-size:10px;line-height:1.6;color:#8f99b7;margin:12px 0 17px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--lime);color:#101626;padding:12px 18px;border-radius:12px;font-size:12px;font-weight:800;z-index:20;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+.verify-status{font-size:11px;line-height:1.5;margin:8px 0;color:#c9ff70}
+.required-hint{font-size:10px;color:#c9ff70}
+.profile-pill{font-size:10px;color:#c9ff70;border:1px solid #c9ff7050;padding:7px 10px;border-radius:999px}
 @media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:580px){.wrap{width:calc(100% - 28px)}.navlinks a{display:none}.hero{padding:45px 0 30px}h1{letter-spacing:-2.5px}.stats{margin-bottom:45px}.grid,.steps{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
 </head>
@@ -66,10 +69,19 @@ footer{padding:28px 0;color:#8791ad;font-size:11px;display:flex;justify-content:
 <div class="field"><label>Year / branch</label><input name="year" placeholder="e.g. First Year Mechanical"></div>
 <div class="field"><label>Contact *</label><input name="contact" required placeholder="Email or phone number"></div>
 <div class="field full"><label>Description</label><textarea name="desc" placeholder="Mention working status, quantity, included accessories..."></textarea></div>
-<div class="field full"><label>Upload item photo</label><div class="uploadbox"><div>＋ Add an image of your item</div><p>JPG, PNG or WEBP · Max 5 MB</p><input id="photo" name="photo" type="file" accept="image/*"><img id="preview" class="preview" alt="Image preview"></div></div>
+<div class="field full"><label>Upload item photo * <span class="required-hint">Required</span></label><div class="uploadbox"><div>＋ Add an image of your item</div><p>JPG, PNG or WEBP · Max 5 MB</p><input id="photo" name="photo" type="file" accept="image/png,image/jpeg,image/webp" required><img id="preview" class="preview" alt="Image preview"><div id="verifyStatus" class="verify-status" aria-live="polite">AI will check whether the photo matches the item name before publishing.</div></div></div>
 </div>
 <p class="note">Demo version: new listings are saved in this browser only, not shared across users. For a public multi-user marketplace, connect a database and authentication. Meet on campus and verify items before paying.</p>
 <button class="btn primary" style="width:100%" type="submit">Publish listing ↗</button>
+</form></div></div>
+<div class="backdrop" id="buyerModal" onclick="if(event.target===this)closeBuyerModal()"><div class="modal">
+<div class="modal-head"><h2>Buyer registration</h2><button class="close" onclick="closeBuyerModal()">✕</button></div>
+<p class="note">Register with your college details before contacting a seller. Demo details are saved in this browser.</p>
+<form id="buyerForm" onsubmit="saveBuyer(event)">
+<div class="field"><label>Full name *</label><input name="buyerName" required maxlength="80" placeholder="Your full name"></div>
+<div class="field"><label>College ID *</label><input name="collegeId" required maxlength="50" placeholder="Your college ID"></div>
+<div class="field"><label>College roll number *</label><input name="rollNo" required maxlength="40" placeholder="Your roll number"></div>
+<button class="btn primary" style="width:100%" type="submit">Save buyer profile ↗</button>
 </form></div></div><div class="toast" id="toast"></div>
 <script>
 const samples=[
@@ -103,12 +115,58 @@ function openModal(){document.getElementById("modal").classList.add("show");docu
 function closeModal(){document.getElementById("modal").classList.remove("show");document.body.style.overflow=""}
 function toast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)}
 document.getElementById("photo").addEventListener("change",e=>{let f=e.target.files[0],p=document.getElementById("preview");if(!f){p.style.display="none";return}if(f.size>5*1024*1024){e.target.value="";p.style.display="none";toast("Image must be smaller than 5 MB.");return}let r=new FileReader();r.onload=()=>{p.src=r.result;p.style.display="block"};r.readAsDataURL(f)});
-function addItem(e){
- e.preventDefault();let f=new FormData(e.target),file=document.getElementById("photo").files[0];
- const save=data=>{let item={id:Date.now(),name:f.get("name"),category:f.get("category"),price:Number(f.get("price")),condition:f.get("condition"),seller:f.get("seller"),year:f.get("year"),contact:f.get("contact"),desc:f.get("desc"),emoji:icons[f.get("category")],image:data||""};items.unshift(item);try{let old=JSON.parse(localStorage.getItem("relay-user-items")||"[]");old.unshift(item);localStorage.setItem("relay-user-items",JSON.stringify(old))}catch(err){toast("Could not save listing. Image may be too large.");return}e.target.reset();document.getElementById("preview").style.display="none";closeModal();active="All";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));render();toast("Your listing has been added in this browser!")};
- if(file){let r=new FileReader();r.onload=()=>save(r.result);r.readAsDataURL(file)}else save("");
+// Configure this endpoint on your backend; it must call a vision-capable AI model.
+const AI_VERIFY_ENDPOINT="/api/verify-item";
+let pendingContactId=null;
+function getBuyer(){try{return JSON.parse(localStorage.getItem("relay-buyer-profile")||"null")}catch(e){return null}}
+function openBuyerModal(){document.getElementById("buyerModal").classList.add("show");document.body.style.overflow="hidden"}
+function closeBuyerModal(){document.getElementById("buyerModal").classList.remove("show");document.body.style.overflow=""}
+function saveBuyer(e){
+ e.preventDefault();const f=new FormData(e.target);
+ const buyer={name:String(f.get("buyerName")).trim(),collegeId:String(f.get("collegeId")).trim(),rollNo:String(f.get("rollNo")).trim()};
+ if(!buyer.name||!buyer.collegeId||!buyer.rollNo){toast("Please complete all buyer details.");return}
+ localStorage.setItem("relay-buyer-profile",JSON.stringify(buyer));e.target.reset();closeBuyerModal();toast("Buyer profile saved.");
+ if(pendingContactId!==null){const id=pendingContactId;pendingContactId=null;contact(id)}
 }
-function contact(id){let x=items.find(i=>i.id===id);if(!x.contact){toast("Seller contact details have not been added yet.");return}let v=x.contact.trim();if(v.includes("@"))location.href=`mailto:${encodeURIComponent(v)}?subject=${encodeURIComponent("Interested in "+x.name)}`;else if(/^[+0-9() -]{7,}$/.test(v))location.href=`https://wa.me/${v.replace(/\D/g,"")}?text=${encodeURIComponent("Hi! I saw your "+x.name+" listing on RELAY. Is it available?")}`;else{navigator.clipboard?.writeText(v);toast("Seller contact copied.")}}
+async function verifyItemWithAI(name,file){
+ const body=new FormData();body.append("name",name);body.append("image",file);
+ const response=await fetch(AI_VERIFY_ENDPOINT,{method:"POST",body});
+ if(!response.ok)throw new Error("AI verification service is unavailable or not connected.");
+ const result=await response.json();
+ if(typeof result.matches!=="boolean")throw new Error("AI service returned an invalid response.");
+ return result;
+}
+async function addItem(e){
+ e.preventDefault();let f=new FormData(e.target),file=document.getElementById("photo").files[0];
+ if(!file){toast("An item photo is compulsory.");return}
+ if(file.size>5*1024*1024){toast("Image must be smaller than 5 MB.");return}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){toast("Upload a JPG, PNG or WEBP image.");return}
+ const status=document.getElementById("verifyStatus"),submit=e.target.querySelector('button[type="submit"]');
+ submit.disabled=true;submit.textContent="Checking photo with AI…";status.textContent="AI is comparing the item name with the uploaded photo…";
+ try{
+  const check=await verifyItemWithAI(String(f.get("name")).trim(),file);
+  if(!check.matches){status.textContent="Possible mismatch: "+(check.explanation||"The photo may not match the item name.")+" Please correct the name or photo.";toast("Photo and item name do not match.");return}
+  status.textContent="AI check passed"+(typeof check.confidence==="number"?" ("+Math.round(check.confidence*100)+"% confidence)":"")+".";
+  const reader=new FileReader();reader.onload=()=>{
+   const item={id:Date.now(),name:f.get("name"),category:f.get("category"),price:Number(f.get("price")),condition:f.get("condition"),seller:f.get("seller"),year:f.get("year"),contact:f.get("contact"),desc:f.get("desc"),emoji:icons[f.get("category")],image:reader.result,aiVerified:true};
+   items.unshift(item);
+   try{let old=JSON.parse(localStorage.getItem("relay-user-items")||"[]");old.unshift(item);localStorage.setItem("relay-user-items",JSON.stringify(old))}
+   catch(err){items.shift();toast("Could not save listing. Image may be too large.");return}
+   e.target.reset();document.getElementById("preview").style.display="none";status.textContent="AI will check whether the photo matches the item name before publishing.";closeModal();active="All";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));render();toast("AI-verified listing added in this browser.");
+  };reader.readAsDataURL(file);
+ }catch(err){status.textContent="AI verification failed: "+err.message+" Listing was not published.";toast("AI verification is required to publish.")}
+ finally{submit.disabled=false;submit.textContent="Publish listing ↗"}
+}
+function contact(id){
+ const buyer=getBuyer();
+ if(!buyer){pendingContactId=id;openBuyerModal();toast("Register as a buyer to contact sellers.");return}
+ let x=items.find(i=>i.id===id);if(!x.contact){toast("Seller contact details have not been added yet.");return}
+ let v=x.contact.trim();
+ if(v.includes("@"))location.href=`mailto:${encodeURIComponent(v)}?subject=${encodeURIComponent("Interested in "+x.name)}`;
+ else if(/^[+0-9() -]{7,}$/.test(v))location.href=`https://wa.me/${v.replace(/\D/g,"")}?text=${encodeURIComponent("Hi! I'm "+buyer.name+" (College ID: "+buyer.collegeId+", Roll No: "+buyer.rollNo+"). I saw your "+x.name+" listing on RELAY. Is it available?")}`;
+ else{navigator.clipboard?.writeText(v);toast("Seller contact copied.")}
+}
 render();
+if(getBuyer()){const pill=document.createElement("span");pill.className="profile-pill";pill.textContent="Buyer: "+getBuyer().name;document.querySelector(".navlinks").insertBefore(pill,document.querySelector(".navlinks").firstChild)}
 </script>
 </body></html>
