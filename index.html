@@ -79,7 +79,8 @@ footer{padding:28px 0;color:#8791ad;font-size:11px;display:flex;justify-content:
 <p class="note">Register with your college details before contacting a seller. Demo details are saved in this browser.</p>
 <form id="buyerForm" onsubmit="saveBuyer(event)">
 <div class="field"><label>Full name *</label><input name="buyerName" required maxlength="80" placeholder="Your full name"></div>
-<div class="field"><label>College ID *</label><input name="collegeId" required maxlength="50" placeholder="Your college ID"></div>
+<div class="field"><label>Branch *</label><input name="branch" required maxlength="60" placeholder="e.g. Computer Engineering"></div>
+<div class="field"><label>Div *</label><input name="div" required maxlength="20" placeholder="e.g. A"></div>
 <div class="field"><label>College roll number *</label><input name="rollNo" required maxlength="40" placeholder="Your roll number"></div>
 <button class="btn primary" style="width:100%" type="submit">Save buyer profile ↗</button>
 </form></div></div><div class="toast" id="toast"></div>
@@ -123,8 +124,8 @@ function openBuyerModal(){document.getElementById("buyerModal").classList.add("s
 function closeBuyerModal(){document.getElementById("buyerModal").classList.remove("show");document.body.style.overflow=""}
 function saveBuyer(e){
  e.preventDefault();const f=new FormData(e.target);
- const buyer={name:String(f.get("buyerName")).trim(),collegeId:String(f.get("collegeId")).trim(),rollNo:String(f.get("rollNo")).trim()};
- if(!buyer.name||!buyer.collegeId||!buyer.rollNo){toast("Please complete all buyer details.");return}
+ const buyer={name:String(f.get("buyerName")).trim(),branch:String(f.get("branch")).trim(),div:String(f.get("div")).trim(),rollNo:String(f.get("rollNo")).trim()};
+ if(!buyer.name||!buyer.branch||!buyer.div||!buyer.rollNo){toast("Please complete all buyer details.");return}
  localStorage.setItem("relay-buyer-profile",JSON.stringify(buyer));e.target.reset();closeBuyerModal();toast("Buyer profile saved.");
  if(pendingContactId!==null){const id=pendingContactId;pendingContactId=null;contact(id)}
 }
@@ -159,14 +160,14 @@ async function addItem(e){
 }
 function contact(id){
  const buyer=getBuyer();
- if(!buyer){pendingContactId=id;openBuyerModal();toast("Register as a buyer to contact sellers.");return}
+ if(!buyer||!buyer.branch||!buyer.div){localStorage.removeItem("relay-buyer-profile");pendingContactId=id;openBuyerModal();toast("Complete buyer registration to contact sellers.");return}
  let x=items.find(i=>i.id===id);if(!x.contact){toast("Seller contact details have not been added yet.");return}
  let v=x.contact.trim();
  if(v.includes("@"))location.href=`mailto:${encodeURIComponent(v)}?subject=${encodeURIComponent("Interested in "+x.name)}`;
- else if(/^[+0-9() -]{7,}$/.test(v))location.href=`https://wa.me/${v.replace(/\D/g,"")}?text=${encodeURIComponent("Hi! I'm "+buyer.name+" (College ID: "+buyer.collegeId+", Roll No: "+buyer.rollNo+"). I saw your "+x.name+" listing on RELAY. Is it available?")}`;
+ else if(/^[+0-9() -]{7,}$/.test(v))location.href=`https://wa.me/${v.replace(/\D/g,"")}?text=${encodeURIComponent("Hi! I'm "+buyer.name+" ("+buyer.branch+", Div "+buyer.div+", Roll No: "+buyer.rollNo+"). I saw your "+x.name+" listing on RELAY. Is it available?")}`;
  else{navigator.clipboard?.writeText(v);toast("Seller contact copied.")}
 }
 render();
-if(getBuyer()){const pill=document.createElement("span");pill.className="profile-pill";pill.textContent="Buyer: "+getBuyer().name;document.querySelector(".navlinks").insertBefore(pill,document.querySelector(".navlinks").firstChild)}
+if(getBuyer()&&getBuyer().branch&&getBuyer().div){const pill=document.createElement("span");pill.className="profile-pill";pill.textContent="Buyer: "+getBuyer().name;document.querySelector(".navlinks").insertBefore(pill,document.querySelector(".navlinks").firstChild)}
 </script>
 </body></html>
