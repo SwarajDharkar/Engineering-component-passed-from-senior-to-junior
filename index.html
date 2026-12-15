@@ -27,12 +27,14 @@ footer{padding:28px 0;color:#8791ad;font-size:11px;display:flex;justify-content:
 .required-hint{font-size:10px;color:#c9ff70}
 .profile-pill{font-size:10px;color:#c9ff70;border:1px solid #c9ff7050;padding:7px 10px;border-radius:999px}
 @media(max-width:850px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:580px){.wrap{width:calc(100% - 28px)}.navlinks a{display:none}.hero{padding:45px 0 30px}h1{letter-spacing:-2.5px}.stats{margin-bottom:45px}.grid,.steps{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+.acct{position:relative}.acct-btn{display:flex;align-items:center;gap:8px;border:1px solid #c9ff7050;background:#c9ff7012;color:var(--text);border-radius:999px;padding:5px 12px 5px 5px;cursor:pointer;font-weight:700;font-size:12px}.avatar{width:26px;height:26px;border-radius:50%;background:var(--lime);color:#101522;display:grid;place-items:center;font-weight:800;font-size:12px}.acct-menu{display:none;position:absolute;right:0;top:calc(100% + 10px);width:250px;background:#11162b;border:1px solid #ffffff25;border-radius:16px;padding:16px;z-index:9;box-shadow:0 20px 60px #000a}.acct.open .acct-menu{display:block}.acct-menu dl{margin:0 0 12px;display:grid;gap:10px}.acct-menu dt{font:9px 'DM Mono';color:var(--muted);text-transform:uppercase;letter-spacing:1px}.acct-menu dd{margin:2px 0 0;font-size:13px;font-weight:600}.acct-menu .btn{width:100%;padding:9px;font-size:12px;margin-top:6px}
+@media(max-width:580px){.acct-name{display:none}.acct-btn{padding:5px 8px 5px 5px}}
 </style>
 </head>
 <body>
 <header class="wrap"><nav>
 <a class="brand" href="#"><span class="brand-mark">R</span><span>relay<small>ENGINEERING EXCHANGE</small></span></a>
-<div class="navlinks"><a href="#marketplace">Marketplace</a><a href="#how">How it works</a><button class="btn primary" onclick="openModal()">＋ List a component</button></div>
+<div class="navlinks"><a href="#marketplace">Marketplace</a><a href="#how">How it works</a><button class="btn primary" onclick="openModal()">＋ List a component</button><div class="acct" id="acct"></div></div>
 </nav></header>
 <main>
 <section class="hero wrap">
@@ -111,7 +113,7 @@ function render(){
  document.getElementById("grid").innerHTML=list.length?list.map(x=>`<article class="item"><div class="art"><span class="condition">${esc(x.condition)}${x.aiVerified===false?" · unverified":""}</span>${x.image?`<img src="${esc(x.image)}" alt="${esc(x.name)}">`:`<span class="emoji">${esc(x.emoji||icons[x.category]||"✳")}</span>`}</div><div class="item-body"><div class="category">${esc(x.category)}</div><h3>${esc(x.name)}</h3><div class="desc">${esc(x.desc||"Ask the seller for more details.")}</div><div class="meta"><div class="price">${Number(x.price)===0?"Free":"₹"+Number(x.price).toLocaleString("en-IN")} <small>${Number(x.price)===0?"":" / asking"}</small></div><div class="seller"><b>${esc(x.seller)}</b>${esc(x.year||"Campus seller")}</div></div><div class="item-actions"><button class="btn ghost" onclick="contact(${x.id})">Contact seller ↗</button>${x.mine?`<button class="btn ghost" style="margin-top:8px" onclick="delItem(${x.id})">Delete my listing</button>`:""}</div></div></article>`).join(""):'<div class="empty">No items found. Try another search or category.</div>';
 }
 document.getElementById("filters").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(!b)return;active=b.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeBuyerModal()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeBuyerModal();document.getElementById("acct").classList.remove("open")}});
 function openModal(){document.getElementById("modal").classList.add("show");document.body.style.overflow="hidden"}
 function closeModal(){document.getElementById("modal").classList.remove("show");document.body.style.overflow=""}
 function toast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)}
@@ -120,6 +122,15 @@ document.getElementById("photo").addEventListener("change",e=>{let f=e.target.fi
 const AI_VERIFY_ENDPOINT="/api/verify-item";
 let pendingContactId=null;
 function getBuyer(){try{return JSON.parse(localStorage.getItem("relay-buyer-profile")||"null")}catch(e){return null}}
+function renderAcct(){
+ const box=document.getElementById("acct"),b=getBuyer();
+ if(!b||!b.branch||!b.div){box.innerHTML='<button class="btn ghost" onclick="openBuyerModal()">Sign up</button>';return}
+ box.innerHTML=`<button class="acct-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleAcct(event)"><span class="avatar">${esc(b.name.charAt(0).toUpperCase())}</span><span class="acct-name">${esc(b.name.split(" ")[0])}</span> ▾</button><div class="acct-menu"><dl><div><dt>Name</dt><dd>${esc(b.name)}</dd></div><div><dt>Branch</dt><dd>${esc(b.branch)}</dd></div><div><dt>Division</dt><dd>${esc(b.div)}</dd></div><div><dt>Roll number</dt><dd>${esc(b.rollNo)}</dd></div></dl><button class="btn ghost" onclick="editProfile()">Edit details</button><button class="btn ghost" onclick="logout()">Log out</button></div>`;
+}
+function toggleAcct(e){e.stopPropagation();const a=document.getElementById("acct"),o=a.classList.toggle("open");a.querySelector(".acct-btn").setAttribute("aria-expanded",o)}
+document.addEventListener("click",e=>{const a=document.getElementById("acct");if(a&&!a.contains(e.target))a.classList.remove("open")});
+function editProfile(){const b=getBuyer()||{},f=document.getElementById("buyerForm").elements;f.buyerName.value=b.name||"";f.branch.value=b.branch||"";f.div.value=b.div||"";f.rollNo.value=b.rollNo||"";document.getElementById("acct").classList.remove("open");openBuyerModal()}
+function logout(){localStorage.removeItem("relay-buyer-profile");document.getElementById("acct").classList.remove("open");renderAcct();toast("Logged out.")}
 function delItem(id){if(!confirm("Delete this listing?"))return;items=items.filter(i=>i.id!==id);try{const o=JSON.parse(localStorage.getItem("relay-user-items")||"[]");localStorage.setItem("relay-user-items",JSON.stringify(o.filter(i=>i.id!==id)))}catch(e){}render();toast("Listing deleted.")}
 function waNum(v){let n=v.replace(/\D/g,"");return n.length===10?"91"+n:n}
 function openBuyerModal(){document.getElementById("buyerModal").classList.add("show");document.body.style.overflow="hidden"}
@@ -128,7 +139,7 @@ function saveBuyer(e){
  e.preventDefault();const f=new FormData(e.target);
  const buyer={name:String(f.get("buyerName")).trim(),branch:String(f.get("branch")).trim(),div:String(f.get("div")).trim(),rollNo:String(f.get("rollNo")).trim()};
  if(!buyer.name||!buyer.branch||!buyer.div||!buyer.rollNo){toast("Please complete all buyer details.");return}
- localStorage.setItem("relay-buyer-profile",JSON.stringify(buyer));e.target.reset();closeBuyerModal();toast("Buyer profile saved.");
+ localStorage.setItem("relay-buyer-profile",JSON.stringify(buyer));renderAcct();e.target.reset();closeBuyerModal();toast("Buyer profile saved.");
  if(pendingContactId!==null){const id=pendingContactId;pendingContactId=null;contact(id)}
 }
 function compress(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.8))};img.onerror=()=>rej(new Error("bad image"));img.src=u})}
@@ -169,6 +180,6 @@ function contact(id){
  else{navigator.clipboard?.writeText(v);toast("Seller contact copied.")}
 }
 render();
-if(getBuyer()&&getBuyer().branch&&getBuyer().div){const pill=document.createElement("span");pill.className="profile-pill";pill.textContent="Buyer: "+getBuyer().name;document.querySelector(".navlinks").insertBefore(pill,document.querySelector(".navlinks").firstChild)}
+renderAcct();
 </script>
 </body></html>
